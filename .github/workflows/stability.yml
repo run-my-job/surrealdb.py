@@ -1,13 +1,6 @@
 name: Code stability
 
-on:
-  push:
-    branches:
-      - main
-  pull_request:
-    branches:
-      - "*"
-  workflow_dispatch:
+on: push
 
 concurrency:
   group: stability-${{ github.head_ref || github.ref }}
@@ -16,7 +9,7 @@ concurrency:
 jobs:
   stability:
     name: Code stability
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
 
     steps:
       - name: Checkout repository
